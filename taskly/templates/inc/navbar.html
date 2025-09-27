@@ -1,0 +1,22 @@
+{% load i18n %}
+
+<nav class="navbar bg-primary navbar-expand-lg" data-bs-theme="dark">
+    <div class="container-fluid">
+        <div class="navbar-nav">
+            <ul class="navbar-nav me-auto  mb-2 mb-lg-0">
+                {% for link in NAV_LINKS %}
+                    {% if 'auth' not in link or link.auth == request.user.is_authenticated %}
+                        <li class="nav-item">
+                            <a
+                                    class="nav-link {% if request.path == link.url %}active{% endif %}"
+                                    href="{{ link.url }}"
+                            >
+                                {{ link.name }}
+                            </a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</nav>
