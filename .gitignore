@@ -1,6 +1,10 @@
 __pycache__/
-*.sqlite3
 .idea/
-
-*.log
 media/
+node_modules/
+
+*.sqlite3
+*.log
+.cz-config.js
+package.json
+package-lock.json
