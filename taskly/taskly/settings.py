@@ -24,6 +24,12 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    # local apps
+    'access_control.apps.AccessControlConfig',
+    'accounts.apps.AccountsConfig',
+    'core.apps.CoreConfig',
+    'plans.apps.PlansConfig',
 ]
 
 # midlewares
