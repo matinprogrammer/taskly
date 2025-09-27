@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="{% block lang %}fa{% endblock %}" dir="{% block dir %}rtl{% endblock %}">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Programmer Partner{% endblock %}</title>
+
+    {% block css %}
+        <link href="{% static 'css/bootstrap5.rtl.min.css' %}" rel="stylesheet">
+        <link href="{% static 'css/selectize.bootstrap3.min.css' %}" rel="stylesheet">
+        <link href="{% static 'css/datetimepicker.css' %}" rel="stylesheet">
+        <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    {% endblock %}
+
+    {% block favicon %}
+        <link rel="shortcut icon" href="{% static 'images/favicon.jpg' %}" type="image/x-icon">
+    {% endblock %}
+</head>
+<body>
+{% block top_js %}
+    <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap4.bundle.min.js' %}"></script>
+
+    <script src="{% static 'js/datetimepicker.js' %}"></script>
+    <script src="{% static 'js/selectize.min.js' %}"></script>
+
+    <script src="{% static 'js/script.js' %}"></script>
+{% endblock %}
+
+{% include 'inc/navbar.html' %}
+
+
+{% include 'inc/messages.html' %}
+{% block content %}{% endblock %}
+
+
+</body>
+{% block bottom_js %}
+
+    <script src="{% static 'js/popper.min.js' %}"></script>
+    <script src="{% static 'js/axios.min.js' %}"></script>
+{% endblock %}
+</html>
