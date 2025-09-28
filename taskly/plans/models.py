@@ -8,6 +8,7 @@ from django.db.models import Q, F, CheckConstraint
 from django.shortcuts import reverse
 
 from access_control.models import Department
+from plans.manager import PlanManager
 
 
 User = get_user_model()
@@ -38,7 +39,8 @@ class Plan(models.Model):
 
     is_delete = models.BooleanField(default=False)
 
-    objects = models.Manager()
+    objects = PlanManager()
+    all_plans = models.Manager()
 
     class Meta:
         constraints = [
