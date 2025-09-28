@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load form_tags %}
+
+
+{% block content %}
+    <form action="" method="post" class="d-flex flex-column gap-5 rounded-4 shadow-lg p-5 mt-3">
+        {% csrf_token %}
+
+        <h4 class="text-center">Login</h4>
+        {% render_field login_form.phone_number %}
+        {% render_field login_form.password %}
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary col-12">submit</button>
+        </div>
+    </form>
+
+
+{% endblock %}

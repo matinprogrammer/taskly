@@ -13,7 +13,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # security
 SECRET_KEY = 'django-insecure-10e8+qvoewip%)6xht&4d(($w-a#-8db1&$-o@*=ki^hbbh^nu'
 DEBUG = True
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
@@ -24,6 +24,12 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    # local apps
+    'access_control.apps.AccessControlConfig',
+    'accounts.apps.AccountsConfig',
+    'core.apps.CoreConfig',
+    'plans.apps.PlansConfig',
 ]
 
 # midlewares
@@ -52,6 +58,8 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'core.context_processors.navbar_links',
+                'core.context_processors.config',
             ],
         },
     },
@@ -87,6 +95,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # Internationalization
 LANGUAGE_CODE = 'en-us'
+DIRECTION = 'ltr'
 TIME_ZONE = 'Asia/Tehran'
 USE_I18N = True
 USE_TZ = True
@@ -104,3 +113,12 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# User Authentication
+from django.urls import reverse_lazy
+
+AUTH_USER_MODEL = 'access_control.User'
+AUTHENTICATION_BACKENDS = [
+    "accounts.backends.PhoneBackend",
+]
+LOGIN_REDIRECT_URL = reverse_lazy('core:index')
