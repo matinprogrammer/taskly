@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth import get_user_model, authenticate, login
+from django.contrib.auth import get_user_model, authenticate, login, logout
 from django.views import View
 from django.contrib import messages
 from django.conf import settings
@@ -38,3 +38,14 @@ class UserLoginView(View):
             "login_form": login_form
         }
         return render(request, self.template_name, context=context)
+
+
+class UserLogoutView(View):
+    template_name = "accounts/logout.html"
+
+    def get(self, request):
+        return render(request, self.template_name)
+
+    def post(self, request):
+        logout(request)
+        return redirect("accounts:login")
