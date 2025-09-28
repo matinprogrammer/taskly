@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 {% load static %}
 
-<html lang="{% block lang %}fa{% endblock %}" dir="{% block dir %}rtl{% endblock %}">
+<html lang="{% block lang %}en{% endblock %}" dir="{% block dir %}ltr{% endblock %}">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Programmer Partner{% endblock %}</title>
+    <title>{% block title %}Taksly{% endblock %}</title>
 
     {% block css %}
         <link href="{% static 'css/bootstrap5.rtl.min.css' %}" rel="stylesheet">
@@ -30,9 +30,10 @@
 
 {% include 'inc/navbar.html' %}
 
-
-{% include 'inc/messages.html' %}
-{% block content %}{% endblock %}
+<div class="{% if not disable_container %}container py-3{% endif %}">
+    {% include 'inc/messages.html' %}
+    {% block content %}{% endblock %}
+</div>
 
 
 </body>
