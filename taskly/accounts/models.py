@@ -13,6 +13,9 @@ class Country(models.Model):
     def __str__(self):
         return self.name
 
+    def __repr__(self):
+        return f"<{type(self).__qualname__} {self.name}()>"
+
 
 class State(models.Model):
     code = models.SmallIntegerField()
@@ -24,6 +27,9 @@ class State(models.Model):
 
     def __str__(self):
         return self.name
+
+    def __repr__(self):
+        return f"<{type(self).__qualname__} {self.name}({self.code}, {self.country})>"
 
 
 class City(models.Model):
@@ -37,6 +43,9 @@ class City(models.Model):
     def __str__(self):
         return self.name
 
+    def __repr__(self):
+        return f"<{type(self).__qualname__} {self.name}({self.code}, {self.state})>"
+
 
 class Address(models.Model):
     city = models.ForeignKey(City, on_delete=models.PROTECT, related_name='addresses')
@@ -46,6 +55,9 @@ class Address(models.Model):
 
     def __str__(self):
         return f"{self.city.name}-{self.street}-{self.post_code}"
+
+    def __repr__(self):
+        return f"<{type(self).__qualname__} ({self.city}, {self.street}, {self.post_code}, {self.address})>"
 
 
 class Profile(models.Model):
@@ -59,3 +71,8 @@ class Profile(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def __str__(self):
+        return f"{self.user}-{self.first_name}-{self.last_name}"
+
+    def __repr__(self):
+        return f"<{type(self).__qualname__} {self.user}({self.first_name}, {self.last_name}, {self.address})>"
