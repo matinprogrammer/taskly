@@ -58,7 +58,8 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'core.context_processors.navbar_links'
+                'core.context_processors.navbar_links',
+                'core.context_processors.config',
             ],
         },
     },
@@ -94,6 +95,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # Internationalization
 LANGUAGE_CODE = 'en-us'
+DIRECTION = 'ltr'
 TIME_ZONE = 'Asia/Tehran'
 USE_I18N = True
 USE_TZ = True
@@ -113,7 +115,10 @@ MEDIA_ROOT = BASE_DIR / 'media'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # User Authentication
+from django.urls import reverse_lazy
+
 AUTH_USER_MODEL = 'access_control.User'
 AUTHENTICATION_BACKENDS = [
-    "access_control.backends.PhoneBackend",
+    "accounts.backends.PhoneBackend",
 ]
+LOGIN_REDIRECT_URL = reverse_lazy('core:index')

@@ -7,7 +7,11 @@
     <title>{% block title %}Taksly{% endblock %}</title>
 
     {% block css %}
+        {% if CONFIG.DIR|lower == 'ltr' %}
+        <link href="{% static 'css/bootstrap5.min.css' %}" rel="stylesheet">
+        {% else %}
         <link href="{% static 'css/bootstrap5.rtl.min.css' %}" rel="stylesheet">
+        {% endif %}
         <link href="{% static 'css/selectize.bootstrap3.min.css' %}" rel="stylesheet">
         <link href="{% static 'css/datetimepicker.css' %}" rel="stylesheet">
         <link href="{% static 'css/style.css' %}" rel="stylesheet">
