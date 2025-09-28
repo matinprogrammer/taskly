@@ -110,3 +110,9 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# User Authentication
+AUTH_USER_MODEL = 'access_control.User'
+AUTHENTICATION_BACKENDS = [
+    "access_control.backends.PhoneBackend",
+]
