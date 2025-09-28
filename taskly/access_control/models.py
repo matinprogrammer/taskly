@@ -1,13 +1,14 @@
 from mptt import models as mptt_models
 from django_jalali.db import models as jmodels
 
-
 from django.db import models
-from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
+from django.contrib.auth.models import AbstractBaseUser
+from django.contrib.auth.base_user import BaseUserManager
 from django.core.validators import MinLengthValidator, MaxLengthValidator
 from django.urls import reverse
 
 from access_control.permissions import PermissionTag
+from access_control.managers import UserManager
 
 
 # ------------------------------------ permission ------------------------------------#
@@ -163,12 +164,14 @@ class Department(mptt_models.MPTTModel):
 
 # ------------------------------------ User ------------------------------------#
 class PasswordData(models.Model):
+    user = models.OneToOneField("User", on_delete=models.CASCADE, primary_key=True, related_name="password_data")
     password_expired_time = jmodels.jDateTimeField(null=True, blank=True)
     password_is_dedicate = models.BooleanField(default=False)
     password_must_change = models.BooleanField(default=False)
 
 
 class DepartmentData(models.Model):
+    user = models.OneToOneField("User", on_delete=models.CASCADE, primary_key=True, related_name="department_data")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -181,17 +184,17 @@ class User(AbstractBaseUser):
         validators=[
             MinLengthValidator(11),
             MaxLengthValidator(11)
-        ]
+        ],
+        unique=True,
     )
-    department = models.ForeignKey(Department, on_delete=models.CASCADE, db_index=True, related_name='users')
+    department = models.ForeignKey(
+        Department, on_delete=models.CASCADE, db_index=True, related_name='users', null=True, blank=True
+    )
 
     is_active = models.BooleanField(default=False)
     is_admin = models.BooleanField(default=False)
     is_delete = models.BooleanField(default=False)
     is_dismissal = models.BooleanField(default=False)
-
-    password_data = models.OneToOneField(PasswordData, on_delete=models.CASCADE)
-    department_data = models.OneToOneField(DepartmentData, on_delete=models.CASCADE)
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -207,7 +210,8 @@ class User(AbstractBaseUser):
         related_name='users'
     )
 
-    objects = BaseUserManager()
+    objects = UserManager()
+    all_users = BaseUserManager()
 
     USERNAME_FIELD = 'phone_number'
 
@@ -224,11 +228,26 @@ class User(AbstractBaseUser):
     def is_staff(self):
         return self.is_admin
 
+    def has_perm(self, perm, obj=None):
+        return self.is_admin
+
+    def has_module_perms(self, app_label):
+        return self.is_admin
+
     def __str__(self):
         return f"{self.phone_number}"
 
     def __repr__(self):
-        return f"<{type(self).__qualname__} ({self.phone_number})>"
+        status = []
+        if self.is_admin:
+            status.append('admin')
+        if self.is_delete:
+            status.append('delete')
+        if self.is_dismissal:
+            status.append('dismissal')
+        if self.is_active:
+            status.append('active')
+        return f"<{type(self).__qualname__} {self.phone_number} ({', '.join(status)})>"
 
     def get_absolute_url(self):
         return reverse("accounts:detail", args=[str(self.phone_number)])
